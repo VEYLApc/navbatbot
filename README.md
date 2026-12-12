@@ -11,6 +11,12 @@ NewBron is a responsive booking web app for salons, clinics, auto services, and 
 
 To run only the web app in PowerShell, use `$env:RUN_TELEGRAM_BOT='0'; python main.py`. The Telegram bot starts by default when `BOT_TOKEN` is configured.
 
+## HTTPS deploy and Telegram Mini App
+
+`render.yaml` defines a Render web service, health check, environment secrets, and a persistent disk for SQLite. Connect the GitHub repository to Render as a Blueprint and provide `BOT_TOKEN` when prompted. The service uses Render's HTTPS URL (`RENDER_EXTERNAL_URL`); when the bot starts, it sets that URL as the Telegram chat menu Web App and adds an Open Web App button to `/start` replies. The web page loads Telegram's official Mini App JavaScript SDK.
+
+The Blueprint uses a paid service plan because Render's free web services do not support persistent disks. A persistent disk keeps customer accounts and bookings across restarts and deploys. GitHub Pages alone cannot run this FastAPI backend.
+
 ## Roles
 
 - **Admin:** sign in with the web admin credentials; create provider accounts, review bookings and released time slots, and close open slots.
