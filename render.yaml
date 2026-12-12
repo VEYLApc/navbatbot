@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: newbron-web
+    runtime: python
+    region: frankfurt
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    disk:
+      name: newbron-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: WEB_ADMIN_USER
+        value: admin
+      - key: WEB_ADMIN_PASSWORD
+        generateValue: true
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: /var/data/bot.db
+      - key: RUN_TELEGRAM_BOT
+        value: "1"
